@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Source Finder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'site-bg': '#0B1525',
+                        'card-bg': '#172A42',
+                        'primary': '#3B82F6',
+                        'primary-dark': '#2563EB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-site-bg text-gray-100 font-sans">
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-full md:w-72 bg-card-bg p-6 space-y-6 shadow-2xl">
+        <div class="text-3xl font-extrabold text-primary border-b border-gray-700 pb-4">
+            🎮 SOURCE FINDER
+        </div>
+
+        <nav class="flex flex-col space-y-3">
+            <button onclick="navigate('search-section')" data-section="search-section"
+                class="nav-item p-4 text-xl border-l-4 border-transparent hover:bg-primary/10 rounded-xl">
+                Search
+            </button>
+
+            <button onclick="navigate('games-section')" data-section="games-section"
+                class="nav-item p-4 text-xl border-l-4 border-transparent hover:bg-primary/10 rounded-xl">
+                Games
+            </button>
+
+            <button onclick="navigate('support-section')" data-section="support-section"
+                class="nav-item p-4 text-xl border-l-4 border-transparent hover:bg-primary/10 rounded-xl">
+                Support
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-8 overflow-y-auto custom-scroll">
+
+        <!-- Search -->
+        <section id="search-section" class="hidden">
+            <h1 class="text-4xl font-bold mb-6">Find Your Game</h1>
+
+            <input id="search-input" type="text"
+                placeholder="Search game..."
+                class="w-full max-w-lg p-4 rounded-xl bg-card-bg border border-gray-700">
+
+            <div id="game-list" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10"></div>
+        </section>
+
+        <!-- Games -->
+        <section id="games-section">
+            <h1 class="text-4xl font-bold mb-6">All Games Directory</h1>
+            <div id="game-list-full" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </section>
+
+        <!-- Support -->
+        <section id="support-section" class="hidden max-w-xl bg-card-bg p-8 rounded-xl">
+            <h1 class="text-3xl font-bold mb-4 text-primary">Support</h1>
+            <a href="https://wa.me/243907266725"
+               target="_blank"
+               class="bg-primary hover:bg-primary-dark px-6 py-3 rounded-lg inline-block">
+                Contact via WhatsApp
+            </a>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
